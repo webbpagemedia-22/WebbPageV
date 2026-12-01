@@ -286,6 +286,31 @@ const SEO_DESCRIPTIONS = {
     "AI assistants you can text by SMS, WhatsApp or iMessage can now book, schedule and send emails for you. Several are still in beta, so check privacy before you trust one.",
 };
 
+// "Read next" links from an older post to a newer one, keyed by the older
+// post's file name. Rendered after the post body by this template, so Ned's
+// Markdown stays untouched. The link text is always the target post's own
+// title, read from its front matter; the build stops if the target is missing.
+// Add one only when the SEO plan asks for it.
+const READ_NEXT = {
+  "2026-10-25-ai-assistants-you-can-text": {
+    lead: "Prefer a phone line?",
+    slug: "2026-11-13-ai-receptionist-small-business-uk",
+  },
+  "2026-10-29-christmas-auto-reply-and-opening-hours": {
+    lead: "Planning your December posts too?",
+    slug: "2026-11-11-christmas-social-media-posts-plan-with-ai",
+  },
+};
+
+function readNext(p) {
+  const next = READ_NEXT[p.slug];
+  if (!next) return "";
+  const target = posts.find((q) => q.slug === next.slug);
+  if (!target) fail(`READ_NEXT: ${p.slug} points to ${next.slug}, which isn't a post`);
+  return `
+    <p class="read-next">${esc(next.lead)} Read <a class="text-link" href="${target.url}">${esc(target.title)}</a>.</p>`;
+}
+
 function postPage(p) {
   return page({
     title: p.title,
@@ -307,7 +332,7 @@ function postPage(p) {
     ${figure(p, "post-image", true)}
     <div class="prose">
 ${p.html}
-    </div>
+    </div>${readNext(p)}
     <p class="source-credit">Source: <a href="${esc(p.source)}">${esc(p.source_name)}</a>. This is our own summary; read the original for the full story.</p>
     <p>Want a hand with AI in your own business? <a class="text-link" href="/services">See our services</a> or <a class="text-link" href="/#contact">book a free chat</a>.</p>
     <p><a class="text-link" href="/blog/">All posts</a></p>
