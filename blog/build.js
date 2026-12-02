@@ -18,6 +18,8 @@ const BLOG = path.join(ROOT, "blog");
 const POSTS = path.join(BLOG, "posts");
 const HOME = path.join(ROOT, "index.html");
 const SITE = "https://webbpageventura.co.uk";
+// The @id of the business described on the home page (ProfessionalService).
+const ORG_ID = SITE + "/#organization";
 // Main pages listed in sitemap.xml (blog posts are added automatically).
 // Add new top-level pages here. Leave out noindex pages.
 const SITEMAP_PAGES = ["/", "/services", "/how-it-works", "/experience", "/neuro-spicy-cookbook/", "/ginganinja/"];
@@ -248,9 +250,12 @@ function postHead(p) {
     image: SITE + (p.image || "/images/brand/share.png"),
     isBasedOn: p.source,
     inLanguage: "en-GB",
-    author: { "@type": "Organization", name: "Webb Page Ventura", url: SITE + "/" },
+    // Same @id as the business on the home page, so Google links each post
+    // to the one Webb Page Ventura rather than a separate organisation.
+    author: { "@type": "Organization", "@id": ORG_ID, name: "Webb Page Ventura", url: SITE + "/" },
     publisher: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: "Webb Page Ventura",
       url: SITE + "/",
       logo: { "@type": "ImageObject", url: SITE + "/images/brand/logo-mark.png" },
@@ -361,7 +366,7 @@ function indexPage(posts) {
     description,
     url: SITE + "/blog/",
     inLanguage: "en-GB",
-    publisher: { "@type": "Organization", name: "Webb Page Ventura", url: SITE + "/" },
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: "Webb Page Ventura", url: SITE + "/" },
     blogPost: posts.map((p) => ({
       "@type": "BlogPosting",
       headline: p.title,
