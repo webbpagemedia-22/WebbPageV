@@ -12,6 +12,9 @@ Never edit `../index.html` or the PDF by hand; edit here and rebuild.
 Build (from this folder):
 - `python3 build.py` builds the DRAFT: yellow "OG to check" notes, noindex.
 - `python3 build.py --public` builds the final version (canonical, no noindex). This is what's live now.
+  Both builds also write a static copy of the cover (H1, foreword, recipe list) into `#app`, for
+  crawlers that don't run JavaScript; the page script replaces it on load. If you change `cover()`
+  in template.html, change the matching block in build.py too.
 - `python3 build_print.py --public` builds the print PDF, ../the-neuro-spicy-cookbook.pdf (needs `pip install segno playwright`).
   QR codes point at `/neuro-spicy-cookbook/#/<recipe-id>/<step>`, so swapping a video never needs a reprint.
 
