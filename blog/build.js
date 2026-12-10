@@ -282,6 +282,25 @@ ${toJson(crumbs)}
 </script>`;
 }
 
+// Google shows roughly 155 to 160 characters of a meta description and cuts
+// the rest off mid-sentence. When a summary runs longer, the meta and
+// og:description keep only its opening whole sentences that fit in 160
+// characters: Ned's own words, nothing added, no "…". If the first sentence
+// alone is too long (or what fits is under 70 characters), the full summary
+// stays. The lede, blog list and structured data always keep the full summary.
+const META_DESCRIPTION_MAX = 160;
+function metaDescription(summary) {
+  if (summary.length <= META_DESCRIPTION_MAX) return summary;
+  const sentences = summary.split(/(?<=[.!?])\s+(?=[A-Z0-9"“‘'])/);
+  let out = "";
+  for (const s of sentences) {
+    const next = out ? `${out} ${s}` : s;
+    if (next.length > META_DESCRIPTION_MAX) break;
+    out = next;
+  }
+  return out.length >= 70 ? out : summary;
+}
+
 // Search-result descriptions that differ from a post's summary, keyed by the
 // post's file name. Used for the meta and og:description only; the post's
 // Markdown, lede and structured data keep Ned's summary. Add one only when
@@ -319,7 +338,7 @@ function readNext(p) {
 function postPage(p) {
   return page({
     title: p.title,
-    description: SEO_DESCRIPTIONS[p.slug] || p.summary,
+    description: SEO_DESCRIPTIONS[p.slug] || metaDescription(p.summary),
     canonical: p.url,
     current: true,
     image: p.image,
