@@ -245,6 +245,9 @@ function postHead(p) {
     headline: p.title,
     description: p.summary,
     datePublished: p.date,
+    // Google's Article guidelines recommend dateModified. Posts aren't
+    // rewritten after they go out, so it is the publish date.
+    dateModified: p.date,
     url: SITE + p.url,
     mainEntityOfPage: SITE + p.url,
     image: SITE + (p.image || "/images/brand/share.png"),
