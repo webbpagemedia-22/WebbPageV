@@ -368,9 +368,24 @@ ${p.html}
   });
 }
 
+// Blog list thumbnails. The list shows each picture about 200px wide on
+// desktop, so a 400px copy in /images/blog/thumbs/ (same file name) is plenty
+// at double pixel density, about a tenth of the full picture's weight. On
+// phones the list goes single-column and the picture runs the full width, so
+// srcset lets the browser pick the full picture there. A post with no thumb
+// yet simply uses its full picture, as before.
+function thumbImg(p) {
+  const thumb = `/images/blog/thumbs/${path.basename(p.image)}`;
+  const thumbFile = path.join(ROOT, thumb);
+  if (!fs.existsSync(thumbFile) || !p.imageDims) return `<img src="${p.image}" alt="" loading="lazy">`;
+  const t = imageSize(thumbFile);
+  // No width/height attributes: styles.css already reserves a 4:3 box.
+  return `<img src="${thumb}" srcset="${thumb} ${t.width}w, ${p.image} ${p.imageDims.width}w" sizes="(max-width: 560px) 100vw, 200px" alt="" loading="lazy">`;
+}
+
 function indexPage(posts) {
   const items = posts.map((p) => `      <li${p.image ? ' class="has-image"' : ""}>
-        ${p.image ? `<a class="post-thumb" href="${p.url}" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy"></a>` : ""}
+        ${p.image ? `<a class="post-thumb" href="${p.url}" tabindex="-1" aria-hidden="true">${thumbImg(p)}</a>` : ""}
         <div class="post-text">
         ${meta(p)}
         <h2><a href="${p.url}">${esc(p.title)}</a></h2>
