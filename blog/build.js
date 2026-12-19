@@ -310,7 +310,7 @@ function metaDescription(summary) {
 // the SEO plan asks for it, using facts already in the post.
 const SEO_DESCRIPTIONS = {
   "2026-10-25-ai-assistants-you-can-text":
-    "AI assistants you can text by SMS, WhatsApp or iMessage can now book, schedule and send emails for you. Several are still in beta, so check privacy before you trust one.",
+    "AI assistants you can text by SMS, WhatsApp or iMessage can now book, schedule and send emails for you. Several are still in beta, so check privacy first.",
 };
 
 // "Read next" links from an older post to a newer one, keyed by the older
