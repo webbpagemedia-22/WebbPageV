@@ -327,6 +327,10 @@ const READ_NEXT = {
     lead: "Planning your December posts too?",
     slug: "2026-11-11-christmas-social-media-posts-plan-with-ai",
   },
+  "2026-11-17-ai-phishing-emails-small-business-uk": {
+    lead: "Scammers can fake a voice on the phone too: agree a code word with your staff.",
+    slug: "2026-12-07-ai-voice-cloning-scam-calls-code-word",
+  },
 };
 
 function readNext(p) {
